@@ -1,7 +1,9 @@
 # MEGAGOAL
 
-Roguelite 3D de fútbol para Windows: vos contra la hinchada.
+Roguelite 3D de fútbol: vos contra la hinchada.
 
-**Descarga:** https://jabali-obeid.github.io/megagoal/
+**Jugar en el navegador:** https://jabali-obeid.github.io/megagoal/
 
-Este repositorio tiene solo la página. El juego está en [Releases](https://github.com/jabali-obeid/megagoal/releases).
+También hay una versión para Windows en [Releases](https://github.com/jabali-obeid/megagoal/releases).
+
+Los personajes son parodias, sin relación con ningún jugador, club ni marca. Hecho con Godot Engine. Letras Anton y Barlow, licencia SIL OFL.

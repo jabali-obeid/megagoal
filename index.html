@@ -2,84 +2,66 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEGAGOAL para Windows</title>
-<meta name="description" content="Roguelite 3D de fútbol: vos contra la hinchada. Descarga gratis para Windows.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>MEGAGOAL</title>
+<meta name="description" content="Roguelite 3D de fútbol: vos contra la hinchada. Se juega en el navegador.">
 <meta property="og:title" content="MEGAGOAL">
-<meta property="og:description" content="Roguelite 3D de fútbol: vos contra la hinchada.">
+<meta property="og:description" content="Roguelite 3D de fútbol: vos contra la hinchada. Se juega en el navegador.">
 <meta property="og:image" content="https://jabali-obeid.github.io/megagoal/final.webp">
-<link rel="icon" href="icono.png">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
 <style>
 @font-face { font-family: Anton; src: url(Anton-Regular.ttf); font-display: swap; }
 @font-face { font-family: Barlow; src: url(BarlowSemiCondensed-SemiBold.ttf); font-display: swap; }
-:root { --ink: #17120f; --paper: #fbf3df; --red: #e3222b; --yellow: #ffcb1f; color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--yellow); color: var(--ink); font: 1.15rem/1.5 Barlow, sans-serif; }
-h1, h2, .btn { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.05; }
-.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
-header { padding: clamp(2rem, 6vw, 4.5rem) 0 2.5rem; }
-h1 { font-size: clamp(4rem, 17vw, 11rem); margin: 0; letter-spacing: -.01em; }
-.lead { font-size: clamp(1.25rem, 3vw, 1.6rem); max-width: 34ch; margin: .75rem 0 1.75rem; text-wrap: balance; }
-.btn { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-size: clamp(1.5rem, 4vw, 2.1rem); padding: .7em 1.1em .75em; border: 4px solid var(--ink); }
-.btn:hover { background: #c4161f; }
-.btn:focus-visible, a:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
-.meta { margin: 1rem 0 0; }
-.phone { display: none; }
-@media (pointer: coarse) { .phone { display: block; background: var(--paper); border: 3px solid var(--ink); padding: .8rem 1rem; margin: 1.25rem 0 0; max-width: 34rem; } }
-img { display: block; width: 100%; height: auto; border: 4px solid var(--ink); background: var(--ink); }
-.shots { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); padding-bottom: 3rem; }
-.shots img:first-child { grid-column: 1 / -1; }
-@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
-main { background: var(--paper); padding: 3rem 0; border-block: 4px solid var(--ink); }
-.cols { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-h2 { font-size: 2rem; margin: 0 0 .75rem; }
-ol { padding-left: 1.3em; margin: 0; } li { margin-bottom: .5rem; }
-dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.25rem; margin: 0; } dt { font-family: Anton, Impact, sans-serif; } dd { margin: 0; }
-footer { padding: 2rem 0 3rem; font-size: 1rem; } footer p { max-width: 65ch; margin: 0 0 .5rem; } footer a { color: inherit; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0a140f; touch-action: none; }
+#canvas { display: block; outline: none; width: 100%; height: 100%; }
+#status { position: fixed; inset: 0; background: #ffcb1f; color: #17120f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; padding: 1.25rem; text-align: center; font: 1.15rem/1.45 Barlow, sans-serif; }
+#status h1 { font: 400 clamp(3.5rem, 15vw, 9rem)/1 Anton, Impact, sans-serif; margin: 0; }
+#status p { margin: 0; max-width: 40ch; }
+#bar { width: min(26rem, 80vw); height: 26px; border: 4px solid #17120f; background: #fbf3df; }
+#fill { height: 100%; width: 0; background: #e3222b; }
+#turn { display: none; position: fixed; inset: 0; z-index: 2; background: #ffcb1f; color: #17120f; align-items: center; justify-content: center; font: 2rem/1.2 Anton, Impact, sans-serif; text-align: center; padding: 2rem; }
+@media (pointer: coarse) and (orientation: portrait) { #turn { display: flex; } }
 </style>
 </head>
 <body>
-<header class="wrap">
-  <h1>Megagoal</h1>
-  <p class="lead">Vos contra la hinchada. Un roguelite de fútbol donde los pelotazos salen solos y cada partida es distinta.</p>
-  <a class="btn" href="https://github.com/jabali-obeid/megagoal/releases/download/v0.4.0/MEGAGOAL-0.4.0.exe">Descargar para Windows</a>
-  <p class="meta">Versión 0.4.0, 106 MB. Gratis y sin instalación.</p>
-  <p class="phone">Este archivo es para una compu con Windows. En el celular no se abre: guardate el link y entrá desde la compu.</p>
-</header>
-<div class="wrap shots">
-  <img src="final.webp" width="1600" height="900" alt="Cristo Siuuk frena a la hinchada en La Final del Mundo">
-  <img src="potrero.webp" width="1600" height="900" loading="lazy" alt="Partida en El Potrero al atardecer">
-  <img src="gigante.webp" width="1600" height="900" loading="lazy" alt="Partida de noche en El Gigante de Cemento">
-  <img src="jugadores.webp" width="1600" height="900" loading="lazy" alt="Pantalla para elegir jugador">
+<canvas id="canvas" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
+<div id="status" role="status">
+  <h1>MEGAGOAL</h1>
+  <div id="bar"><div id="fill"></div></div>
+  <p id="msg">Cargando el juego…</p>
 </div>
-<main>
-  <div class="wrap cols">
-    <section>
-      <h2>Para abrirlo</h2>
-      <ol>
-        <li>Descargá el archivo y hacele doble clic.</li>
-        <li>Si Windows muestra "Windows protegió su PC", es porque el juego todavía no tiene firma digital. Tocá "Más información" y después "Ejecutar de todas formas".</li>
-        <li>Si va lento, bajá la calidad gráfica en Opciones.</li>
-      </ol>
-    </section>
-    <section>
-      <h2>Controles</h2>
-      <dl>
-        <dt>WASD</dt><dd>Moverte</dd>
-        <dt>Mouse</dt><dd>Mirar</dd>
-        <dt>Espacio</dt><dd>Saltar</dd>
-        <dt>Ctrl</dt><dd>Barrerte</dd>
-        <dt>Q</dt><dd>Habilidad</dd>
-        <dt>E</dt><dd>Abrir cofres y usar</dd>
-        <dt>Esc</dt><dd>Pausa</dd>
-      </dl>
-      <p>También se puede jugar con joystick.</p>
-    </section>
-  </div>
-</main>
-<footer class="wrap">
-  <p>Los personajes son parodias. El juego no tiene relación con ningún jugador, club, selección, liga ni marca, y nadie de ellos lo auspicia.</p>
-  <p>Hecho con <a href="https://godotengine.org/license/">Godot Engine</a>. Letras Anton y Barlow, licencia <a href="OFL-Anton.txt">SIL OFL</a>.</p>
-</footer>
+<div id="turn">GIRÁ EL CELULAR PARA JUGAR</div>
+<script>
+// Godot arma cada efecto dos veces de más, con todas las luces prendidas, y esas copias nunca se usan acá.
+// Sin las luces que el juego no tiene, la primera carga baja muchísimo en Windows.
+(() => {
+  const proto = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+  if (!proto) return;
+  const original = proto.shaderSource;
+  const extra = ["LIGHTMAP", "LIGHT_OMNI", "LIGHT_SPOT", "LIGHT_AREA"].map((n) => "#define DISABLE_" + n + "\n").join("");
+  proto.shaderSource = function (shader, source) {
+    if (source.includes("DISABLE_LIGHTMAP") && !/^#define DISABLE_LIGHTMAP\b/m.test(source) && source.includes("LIGHT_OMNI"))
+      source = source.replace(/^(#version[^\n]*\n)/, "$1" + extra);
+    return original.call(this, shader, source);
+  };
+})();
+</script>
+<script src="index.js"></script>
+<script>
+const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":6665932,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+const status = document.getElementById("status"), fill = document.getElementById("fill"), msg = document.getElementById("msg"), bar = document.getElementById("bar");
+const fail = (t) => { bar.style.display = "none"; msg.textContent = t; };
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) fail("Este navegador no puede correr el juego. Probá con una versión nueva de Chrome, Edge o Firefox.");
+else engine.startGame({ onProgress: (now, total) => {
+  if (total > 0) { fill.style.width = (now / total * 100) + "%"; if (now >= total) msg.textContent = "Entrando a la cancha…"; }
+} }).then(() => { status.remove(); }, (e) => { console.error(e); fail("No se pudo cargar el juego. Recargá la página para probar de nuevo."); });
+// evita perder la partida por cerrar la pestaña sin querer
+window.addEventListener("beforeunload", (e) => { if (window.megagoalEnPartida) e.preventDefault(); });
+window.addEventListener("contextmenu", (e) => e.preventDefault());
+</script>
 </body>
 </html>
+
